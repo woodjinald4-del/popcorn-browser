@@ -1,0 +1,135 @@
+{
+  "build": {
+    "appId": "com.popcorn.browser",
+    "afterPack": "scripts/after-pack.js",
+    "directories": {
+      "output": "release"
+    },
+    "appImage": {
+      "artifactName": "PopCorn-${version}.${ext}"
+    },
+    "deb": {
+      "artifactName": "popcorn_${version}_${arch}.${ext}",
+      "packageName": "popcorn",
+      "afterInstall": "scripts/deb-after-install.sh",
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0",
+        "libgbm1",
+        "libdrm2",
+        "libasound2 | libasound2t64",
+        "libatk-bridge2.0-0 | libatk-bridge2.0-0t64",
+        "libcups2 | libcups2t64",
+        "libxcomposite1",
+        "libxdamage1",
+        "libxrandr2",
+        "libxkbcommon0",
+        "libpango-1.0-0",
+        "libcairo2",
+        "libnspr4",
+        "libdbus-1-3",
+        "libxcb1",
+        "libexpat1"
+      ]
+    },
+    "files": [
+      "dist/**",
+      "src/main/**",
+      "src/preload/**",
+      "package.json",
+      "src/downloader/**",
+      "src/adblock/**",
+      "src/reader/**",
+      "src/passwords/**",
+      "src/popcorn-extensions/**"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources"
+      }
+    ],
+    "linux": {
+      "category": "Network;WebBrowser",
+      "icon": "build/icons",
+      "executableArgs": [
+        "--no-sandbox"
+      ],
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "maintainer": "PopCorn Browser <maintainer@example.com>"
+    },
+    "productName": "PopCorn Browser",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "files": [
+        "!node_modules/ffmpeg-static/ffmpeg"
+      ],
+      "extraResources": [
+        {
+          "from": "build/win",
+          "to": "win-tools"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3",
+    "@ghostery/adblocker-electron-preload": "^2.20.3",
+    "@mozilla/readability": "^0.6.0",
+    "ffmpeg-static": "^5.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "description": "PopCorn Browser \u2014 a fast, lightweight Linux web browser built with Electron.",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "autoprefixer": "^10.7.0",
+    "concurrently": "^10.0.7",
+    "electron": "44.11.5",
+    "electron-builder": "^26.18.0",
+    "postcss": "^8.5.33",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.3.8"
+  },
+  "main": "src/main/main.js",
+  "name": "popcorn-browser",
+  "scripts": {
+    "build": "vite build",
+    "build:linux": "vite build && electron-builder --linux AppImage deb",
+    "dev": "concurrently -k -n vite,electron \"vite\" \"ELECTRON_DEV=1 electron .\"",
+    "preview": "vite preview",
+    "start": "electron .",
+    "predev": "node scripts/build-preload.js",
+    "prebuild": "node scripts/build-preload.js",
+    "prebuild:linux": "node scripts/build-preload.js",
+    "build:win": "vite build && electron-builder --win nsis portable",
+    "test": "node src/passwords/vault.test.js && node src/popcorn-extensions/popcorn-extensions.test.js && node src/renderer/lib/lb.test.mjs"
+  },
+  "version": "0.3.0",
+  "homepage": "https://example.com/popcorn-browser",
+  "author": {
+    "name": "PopCorn Browser",
+    "email": "maintainer@example.com"
+  }
+}

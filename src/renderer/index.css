@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  @apply bg-zinc-100 text-zinc-900 antialiased;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+}
+
+.dark body {
+  @apply bg-zinc-950 text-zinc-100;
+}
+
+/* Electron <webview> must fill its flex container. The wrapper div owns the
+   layout; the webview itself is a replaced element that needs explicit size. */
+webview {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  background: #fff;
+}
+
+.dark webview {
+  background: #09090b;
+}
+
+/* Slim dark scrollbars (also used in light mode with lighter colours). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 120, 130, 0.45) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 130, 0.45);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 130, 0.7);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.dark *::-webkit-scrollbar-thumb {
+  background: rgba(160, 160, 175, 0.35);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.dark *::-webkit-scrollbar-thumb:hover {
+  background: rgba(160, 160, 175, 0.6);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Reader overlay article typography. */
+.lb-reader-article {
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.lb-reader-article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1rem auto;
+}
+
+.lb-reader-article p {
+  margin: 0 0 1em;
+}
+
+.lb-reader-article h1,
+.lb-reader-article h2,
+.lb-reader-article h3 {
+  margin: 1.25em 0 0.5em;
+  line-height: 1.3;
+}
+
+.lb-reader-article a {
+  color: #d97706;
+  text-decoration: underline;
+}
+
+.lb-reader-article blockquote {
+  border-left: 3px solid rgba(128, 128, 140, 0.5);
+  padding-left: 1rem;
+  margin: 1em 0;
+  font-style: italic;
+}
+
+.lb-reader-article pre,
+.lb-reader-article code {
+  overflow-x: auto;
+  max-width: 100%;
+}

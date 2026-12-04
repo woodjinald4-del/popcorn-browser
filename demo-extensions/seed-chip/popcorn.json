@@ -1,0 +1,1 @@
+{"content_scripts":[{"js":["content.js"],"matches":["*://*/*"],"run_at":"document_idle"}],"description":"Demo PopCorn extension: shows a small Seed chip on every page and counts your visits per site with popcorn.storage.local.","id":"seed-chip","name":"Seed Chip","permissions":["storage"],"version":"1.0.0"}

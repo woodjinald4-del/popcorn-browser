@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+release/
+out/
+*.log
+*.deb
+*.exe
+*.AppImage
+userData/
+.DS_Store
